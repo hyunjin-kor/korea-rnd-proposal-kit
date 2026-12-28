@@ -1,6 +1,8 @@
 <div align="center">
 
-<img src="docs/images/hero.png" alt="국책 R&amp;D 계획서 작성 키트. 공식 한글 양식에 AI가 바로 씁니다. Claude·Codex에 연결하는 MCP 서버">
+<h1><img src="docs/images/logo.png" width="44" align="absmiddle" alt=""> 국책 R&amp;D 계획서 작성 키트</h1>
+
+**공고문과 양식을 넣으면 AI가 한글 파일로 연구개발계획서를 써 줍니다.**
 
 <img alt="version 0.2.0" src="https://img.shields.io/badge/version-0.2.0-2a78d6">
 <a href="https://github.com/hyunjin-kor/korea-rnd-proposal-kit/actions/workflows/ci.yml"><img alt="CI" src="https://github.com/hyunjin-kor/korea-rnd-proposal-kit/actions/workflows/ci.yml/badge.svg"></a>
@@ -11,41 +13,53 @@
 
 [설치](#설치) · [사용법](#사용법) · [시험 결과](#시험-결과) · [FAQ](#자주-묻는-질문) · [문서](#문서)
 
+<img src="docs/images/hero.png" alt="왼쪽은 완성된 연구개발계획서 표지, 오른쪽은 계획서를 써 달라고 요청한 Claude Code 대화창">
+
+<sub>계획서와 수치는 가상 과제 시험에서 나온 것이고, 대화창은 쓰는 모습을 보여주는 예시입니다.</sub>
+
 </div>
 
-국책과제 연구개발계획서를 공식 한글 양식(HWP·HWPX)에 바로 써 넣습니다. 평소 쓰던 Claude나 Codex에 연결하면 됩니다. 무료이고, 따로 가입할 것도 없습니다.
+Claude나 Codex에 연결하는 MCP 서버입니다. 공고에 딸려 온 HWP·HWPX 양식을 복사해서 그 안에 내용을 채웁니다. 무료이고, 가입이나 API 키는 필요 없습니다.
 
 ## 주요 기능
 
-### 표와 서식은 원본 그대로
-
-공고에서 받은 양식을 복사해 그 안에 씁니다. 칸 병합과 열 너비, 고정 문구를 유지하고, 행은 항목 수에 맞춰 늘리거나 줄입니다.
-
-![같은 성능 목표 표를 나란히 둔 그림. 왼쪽은 빈 양식, 오른쪽은 평가 항목 8개와 연차별 목표치를 채운 뒤](docs/images/feature-form.png)
-
-### 모르는 값은 비워 두고 물어봅니다
-
-자료에 없는 값은 `[확인필요]`로 남기고 요청 목록에 모읍니다. 답을 넣으면 그 자리부터 이어 씁니다.
-
-![본문의 확인필요 표시 두 곳과 자료 요청 목록의 D21, D22가 대응하는 그림. 남은 요청은 처음 22건, 첫 회신 뒤 7건, 두 번째 회신 뒤 0건](docs/images/feature-request.png)
-
-### 연구내용은 그림으로도 설명합니다
-
-2-2 연구개발 목표 및 내용에는 연차와 기관마다 그림이 한 장씩 들어갑니다. 본문에 나온 수치로 그립니다.
-
-![3개 연차와 4개 기관으로 나눈 구획 그림 12장](docs/images/block-figure.png)
-
-### 내기 전에 틀린 곳을 찾습니다
-
-한글로 다시 열어 PDF를 뽑고 빈칸, 안 맞는 합계, 잘린 표를 찾습니다. 고칠 것이 남아 있으면 완료로 넘어가지 않습니다. 실적과 금액이 원자료와 같은지, 방법이 타당한지는 사람이 확인해야 합니다.
-
-![최종 검사에서 고쳐야 할 지적이 처음 59건에서 고친 뒤 0건으로 줄어든 그림. 빈 항목과 자리표시자 29, 쪽 배치 13, 사업비 상세 누락 12, 내부 번호 노출 2, 너무 작은 글자 2, 남은 작성요령 1](docs/images/feature-audit.png)
-
-### 한글 파일은 내 PC에서 다룹니다
-
-파일을 읽고 고치는 서버가 PC에서 돕니다. API 키도 필요 없습니다. 다만 읽은 내용은 연결한 Claude나 Codex로 넘어가니, 보안과제는 소속 기관이 허가한 환경에서만 쓰세요.
-
-![구성도. AI 서비스인 Claude·Codex가 내 PC의 MCP 서버에 도구를 호출하고 읽은 문서 내용을 돌려받는다. MCP 서버는 과제 폴더와 한글을 다룬다](docs/images/feature-local.png)
+<table>
+<tr>
+<td width="38%">
+<h3>양식 채우기</h3>
+받은 양식의 표와 서식을 그대로 두고 내용만 넣습니다. 항목이 많으면 행을 늘리고 적으면 줄입니다.
+</td>
+<td><img src="docs/images/feature-form.png" alt="빈 성능 목표 표와 같은 표를 채운 화면"></td>
+</tr>
+<tr>
+<td width="38%">
+<h3>자료 요청</h3>
+자료에 없는 값은 <code>[확인필요]</code>로 표시하고 요청 목록에 적어 둡니다. 답을 주면 이어서 씁니다.
+</td>
+<td><img src="docs/images/feature-request.png" alt="본문의 확인필요 표시와 자료 요청 목록 D21, D22"></td>
+</tr>
+<tr>
+<td width="38%">
+<h3>그림 그리기</h3>
+2-2 연구개발 목표 및 내용에 연차별, 기관별 그림을 한 장씩 넣습니다. 그림 속 숫자는 본문에서 가져옵니다.
+</td>
+<td><img src="docs/images/block-figure.png" alt="계획서에 들어간 연차별 그림 세 장"></td>
+</tr>
+<tr>
+<td width="38%">
+<h3>제출 전 검사</h3>
+한글에서 PDF로 뽑아 빈칸, 틀린 합계, 잘린 표를 찾습니다. 고친 뒤에는 다시 검사합니다. 내용이 맞는지는 사람이 한 번 더 봐야 합니다.
+</td>
+<td><img src="docs/images/feature-audit.png" alt="최종 검사 결과. 빈 항목과 자리표시자 29건, 쪽 배치 13건, 사업비 상세 누락 12건, 내부 번호 노출 2건, 너무 작은 글자 2건, 남은 작성요령 1건이 모두 0건으로 줄었다"></td>
+</tr>
+<tr>
+<td width="38%">
+<h3>내 PC에서 작업</h3>
+한글 파일은 내 PC에서 읽고 저장합니다. 읽은 내용은 연결한 Claude나 Codex로 전송되니, 보안과제는 소속 기관이 허가한 환경에서만 쓰세요.
+</td>
+<td><img src="docs/images/feature-local.png" alt="내 PC의 과제 폴더. sources에 받은 자료가, output에 완성한 HWPX와 PDF가 있다"></td>
+</tr>
+</table>
 
 ## 설치
 
@@ -86,7 +100,7 @@ korea-rnd MCP의 기능을 확인하고 SKILL.md를 읽어줘.
 
 한글 문서와 PDF는 과제 폴더의 `output`에 생깁니다. 중간에 멈추면 `HANDOFF.md`가 남으니 새 대화에서 그 파일부터 읽게 하면 됩니다.
 
-![작업 흐름 다섯 단계: 공고 분석, 과업 설계, 양식 입력, PDF 확인, 최종 검사. 단계마다 남는 파일을 함께 보여준다](docs/images/workflow.png)
+![작업 순서: 공고 분석, 과업 설계, 양식 입력, PDF 확인, 최종 검사](docs/images/workflow.png)
 
 ## 시험 결과
 
