@@ -1,6 +1,7 @@
 """The server's own limits: overlapping calls, file names, half-failed calls and hostile files. No model or Hancom calls."""
 import asyncio
 from hashlib import sha256
+from io import BytesIO
 import json
 import os
 from pathlib import Path
@@ -13,9 +14,10 @@ import unittest
 from unittest.mock import patch
 import zipfile
 
+from PIL import Image
 import pypdfium2 as pdfium
 
-from korea_rnd_mcp import audits, native_worker, pdf_output, server
+from korea_rnd_mcp import audits, documents, native_worker, pdf_output, server
 from korea_rnd_mcp.__main__ import configuration
 from korea_rnd_mcp.server import create_server
 from korea_rnd_mcp.workspace import Workspace
@@ -231,6 +233,19 @@ class BoundaryTests(unittest.TestCase):
         self.assertLess((self.root / "회의록.docx").stat().st_size, 200_000)
         with self.assertRaisesRegex(Exception, "word/document.xml unpacks to 65 MB"):
             self.call("proposal_inspect_document", path="회의록.docx")
+
+    def test_oversized_print_settings_are_refused_before_they_are_unpacked(self):
+        with zipfile.ZipFile(self.root / "양식.hwpx", "w", zipfile.ZIP_DEFLATED) as archive:
+            archive.writestr("settings.xml", bytes(65 * 1024 * 1024))
+            archive.writestr("Contents/section0.xml", '<hs:sec xmlns:hs="http://www.hancom.co.kr/hwpml/2011/section"/>')
+        with self.assertRaisesRegex(Exception, "settings.xml unpacks to 65 MB"):
+            self.call("proposal_inspect_document", path="양식.hwpx")
+
+    def test_only_the_png_reader_opens_a_replacement_picture(self):
+        gif = BytesIO()
+        Image.new("RGB", (4, 4)).save(gif, "GIF")
+        with self.assertRaises(OSError):
+            documents._png_size(gif.getvalue())
 
     def test_a_file_nested_to_stall_the_reader_is_refused_at_once(self):
         deep = lambda name, count: f"<{name}>" * count + f"</{name}>" * count

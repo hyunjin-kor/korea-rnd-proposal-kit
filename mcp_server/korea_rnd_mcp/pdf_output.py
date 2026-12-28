@@ -16,7 +16,7 @@ import tempfile
 import threading
 import zipfile
 
-from .documents import _hash, _pair, _parse, _publish, print_json
+from .documents import _hash, _pair, _parse, _publish, _unpacked, print_json
 
 _PDFIUM = threading.RLock()
 
@@ -41,7 +41,7 @@ def _settings_copy(source: Path, target: Path, values: dict[str, int]) -> dict[s
         names = archive.namelist()
         if len(names) != len(set(names)):
             raise ValueError("Duplicate ZIP members are not supported.")
-        settings, previous = archive.read("settings.xml"), {}
+        settings, previous = _unpacked(archive, "settings.xml"), {}
         for name, value in values.items():
             items = [e for e in _parse(settings).iter() if e.tag.rsplit("}", 1)[-1] == "config-item" and e.get("name") == name]
             if len(items) != 1 or items[0].get("type") != "short":

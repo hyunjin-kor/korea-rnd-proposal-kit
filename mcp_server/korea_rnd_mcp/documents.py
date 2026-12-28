@@ -98,7 +98,7 @@ def _print_method(archive: zipfile.ZipFile) -> int | None:
     """Read the one PrintMethod value Hancom stores in settings.xml; None when absent."""
     if "settings.xml" not in archive.namelist():
         return None
-    items = [node for node in _parse(archive.read("settings.xml")).iter()
+    items = [node for node in _parse(_unpacked(archive, "settings.xml")).iter()
              if _local(node.tag) == "config-item" and node.get("name") == "PrintMethod"]
     if len(items) != 1 or not (items[0].text or "").strip().isdecimal():
         return None
@@ -403,9 +403,8 @@ def _picture_assets(archive: zipfile.ZipFile) -> list[dict]:
 
 def _png_size(data: bytes) -> tuple[int, int]:
     from PIL import Image
-    with Image.open(BytesIO(data)) as image:
-        if image.format != "PNG":
-            raise ValueError("Only PNG asset replacement is supported.")
+    # Only the PNG reader may see these bytes: Pillow would try dozens of rarer formats, where most of its security holes are found.
+    with Image.open(BytesIO(data), formats=["PNG"]) as image:
         size = image.size
         image.verify()
     return size
