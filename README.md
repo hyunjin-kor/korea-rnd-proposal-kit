@@ -1,6 +1,6 @@
 <div align="center">
 
-<h1><img src="docs/images/logo.png" width="44" align="absmiddle" alt=""> 국책 R&amp;D 계획서 작성 키트</h1>
+<h1><img src="docs/images/logo.png" width="60" align="absmiddle" alt=""> 국책 R&amp;D 계획서 작성 키트</h1>
 
 **공고문과 양식을 넣으면 AI가 한글 파일로 연구개발계획서를 써 줍니다.**
 
