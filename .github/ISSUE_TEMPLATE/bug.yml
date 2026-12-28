@@ -1,0 +1,44 @@
+name: 오류 신고
+description: 설치, 도구 실행, 한글 문서 결과에 문제가 있을 때
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        이슈는 누구나 볼 수 있습니다. 실제 계획서, 기관 자료, 이름과 연락처는 빼고 적어 주세요. 오류 문구의 폴더 경로에 PC 사용자 이름이 들어 있으면 지워 주세요.
+  - type: textarea
+    id: problem
+    attributes:
+      label: 겪은 문제
+      description: AI에 요청한 문장이나 실행한 명령, 나온 오류 문구, 기대한 결과를 적어 주세요.
+    validations:
+      required: true
+  - type: textarea
+    id: doctor
+    attributes:
+      label: 설치 상태
+      description: 저장소 폴더의 PowerShell에서 .\.venv-mcp\Scripts\python.exe -m korea_rnd_mcp doctor 를 실행한 결과를 붙여 주세요. 설치가 안 됐다면 Windows와 Python 버전을 적어 주세요.
+      render: text
+    validations:
+      required: true
+  - type: dropdown
+    id: client
+    attributes:
+      label: 연결한 프로그램
+      options:
+        - Claude Code
+        - Claude Desktop
+        - Codex
+        - 연결 전이거나 직접 실행
+    validations:
+      required: true
+  - type: input
+    id: hancom
+    attributes:
+      label: 한글 버전
+      description: 한글이 없으면 비워 두세요.
+  - type: input
+    id: form
+    attributes:
+      label: 양식
+      description: 공개된 양식이면 사업명과 공고 번호를 적어 주세요.

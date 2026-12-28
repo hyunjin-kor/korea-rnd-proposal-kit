@@ -1,0 +1,80 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+defaults:
+  run:
+    shell: bash
+
+jobs:
+  test:
+    name: ${{ matrix.os }} / Python ${{ matrix.python }}
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { os: windows-latest, python: "3.11" }
+          - { os: windows-latest, python: "3.15" }
+          - { os: ubuntu-latest, python: "3.14" }
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: ${{ matrix.python }}
+      # 소스 폴더가 아니라 설치되는 휠을 시험한다. 한글은 필요 없다.
+      - name: Build and install the wheel
+        run: |
+          python -m pip wheel --no-deps --wheel-dir dist .
+          python -m pip install dist/*.whl
+      - name: Tests
+        run: python -m unittest discover -s tests
+      - name: Installed command
+        working-directory: ${{ runner.temp }}
+        run: |
+          korea-rnd-mcp --version
+          korea-rnd-mcp doctor
+
+  lowest:
+    name: Lowest allowed dependencies
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.11"
+      - name: Install the lowest versions in pyproject.toml
+        run: |
+          python -m pip install uv
+          uv pip install --system --resolution lowest-direct .
+      - name: Tests
+        run: python -m unittest discover -s tests
+
+  installer:
+    name: Setup script (Windows PowerShell)
+    runs-on: windows-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.15"
+      # README에 적은 설치 명령 그대로다.
+      - name: Run the documented command
+        shell: cmd
+        run: powershell -ExecutionPolicy Bypass -File .\scripts\setup-mcp.ps1 -WithHancom
+      - name: Check the installed server
+        run: .venv-mcp/Scripts/python.exe -m korea_rnd_mcp doctor

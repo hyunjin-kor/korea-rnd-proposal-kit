@@ -1,0 +1,4 @@
+interface:
+  display_name: "국책 연구개발계획서 작성"
+  short_description: "완성 예시와 공식 양식을 분석해 새 주제의 연구계획·표·그림 작성"
+  default_prompt: "$korea-rnd-proposal-kit 스킬로 제공한 양식과 완성 예시를 분석하고 새 주제의 연구개발계획서를 작성해줘."
