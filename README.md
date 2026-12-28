@@ -4,7 +4,7 @@
 
 **공고문과 양식을 넣으면 AI가 한글 파일로 연구개발계획서를 써 줍니다.**
 
-<img alt="version 0.2.0" src="https://img.shields.io/badge/version-0.2.0-2a78d6">
+<img alt="version 0.2.1" src="https://img.shields.io/badge/version-0.2.1-2a78d6">
 <a href="https://github.com/hyunjin-kor/korea-rnd-proposal-kit/actions/workflows/ci.yml"><img alt="CI" src="https://github.com/hyunjin-kor/korea-rnd-proposal-kit/actions/workflows/ci.yml/badge.svg"></a>
 <img alt="Python 3.11+" src="https://img.shields.io/badge/python-3.11%2B-3776AB?logo=python&logoColor=white">
 <img alt="Windows" src="https://img.shields.io/badge/platform-Windows-0078D6">
